@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027福建省考每日时政</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:17px;background:#f7f5f0;color:#222}
+@media(prefers-color-scheme:dark){body{background:#161616;color:#eee}.card{background:#222!important;border-color:#333!important}.tag{background:#333!important;color:#ddd!important}a{color:#8ab4ff}}
+header{padding:28px 20px 8px;max-width:760px;margin:auto}
+h1{font-size:26px;margin:0 0 6px}
+.sub{opacity:.75;font-size:15px}
+nav{max-width:760px;margin:14px auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+button{font-size:16px;padding:8px 18px;border-radius:999px;border:1px solid #bbb;background:transparent;color:inherit;cursor:pointer}
+button.on{background:#b03a2e;color:#fff;border-color:#b03a2e}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+.date{font-size:20px;margin:26px 4px 10px}
+.card{background:#fff;border:1px solid #e5e0d5;border-radius:14px;padding:18px 20px;margin:14px 0}
+.card h2{font-size:20px;margin:6px 0 10px;line-height:1.45}
+.tag{display:inline-block;background:#f3e9e4;color:#8a3324;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
+b.lab{color:#b03a2e}
+p{margin:8px 0}
+.src{font-size:14px;opacity:.85}
+a{color:#1a5fb4;text-decoration:none;word-break:break-all}
+footer{max-width:760px;margin:auto;padding:0 20px 36px;font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+<header>
+<h1>2027福建省考每日时政</h1>
+<div class="sub">每天07:30精选3—5条，18:30复习。约5—8分钟读完。“可能怎样考”为备考分析，不保证考查。2027年福建省考公告尚未发布，时间以福建考录网为准。</div>
+</header>
+<nav>
+<button id="b-all" class="on" onclick="filt('all')">全部</button>
+<button id="b-fj" onclick="filt('fj')">只看福建</button>
+<button id="b-qg" onclick="filt('qg')">只看全国</button>
+</nav>
+<main id="main"></main>
+<footer>来源优先中国政府网、新华社、人民日报、福建省人民政府官网、福建省公务员考试录用网。每条附来源链接与发布日期。</footer>
+<script>
+var ISSUES=[
+{date:"2026-12-09",title:"第一期",items:[
+{scope:"qg",tags:"全国 · 行测/申论",title:"12月7日中央政治局会议定调2027年经济工作",event:"2026年12月7日，中共中央政治局召开会议，分析研究2027年经济工作，研究部署2027年党风廉政建设和反腐败工作。",key:"实现了“十五五”良好开局；坚持稳中求进、以进促稳；把实施扩大内需战略和就业优先战略摆在突出位置；实施更加积极有效的财政政策、适度宽松的货币政策；加力稳就业、稳企业、稳市场、稳预期。",plain:"明年经济工作一边求稳、一边靠进取来稳，需求和就业被放到更靠前的位置，财政、货币政策继续发力但强调配合与实效。注意“更加积极有效”这个提法。",exam:"备考分析：政治理论可能以组合项考查政策表述搭配（如财政/货币政策措辞、两个战略并提），注意与往年表述偷换。",src:"新华社，2026-12-07",url:"https://www.hubei.gov.cn/2019/ttxw/zsj/202612/t20261207_6141817.shtml"},
+{scope:"fj",tags:"福建 · 行测/申论",title:"福建省第十二次党代会：未来五年怎么干",event:"2026年11月26日至29日，中国共产党福建省第十二次代表大会在福州召开；11月30日省委举行新闻发布会解读。",key:"“四个牢牢把握”；“两个前沿”指改革开放的重要前沿、对台工作的重要前沿；“三大领域”攻坚指科技创新、产业结构、居民收入及民生社会事业；“八个再上新台阶”；力争到2031年地区生产总值突破8万亿元。",plain:"福建未来五年主线是扭住新福建目标、在中国式现代化建设中奋勇争先，短板攻坚集中在创新、产业、收入民生三处。",exam:"备考分析：可能考查“两个前沿/三大领域”的准确对应，或作为申论理解福建发展定位、两岸融合、民生改善的材料背景。",src:"中共福建省委新闻发布会实录，发布会2026-11-30，页面2026-12-01",url:"https://zrzyt.fujian.gov.cn/zwgk/xwdt/zrzyyw/202612/t20261201_7256887.htm"},
+{scope:"qg",tags:"全国 · 行测/申论",title:"二十届四中全会与“十五五”规划建议",event:"党的二十届四中全会于2025年10月20日至23日举行，审议通过《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》。",key:"“十五五”时期是基本实现社会主义现代化夯实基础、全面发力的关键时期；六项原则：坚持党的全面领导、人民至上、高质量发展、全面深化改革、有效市场和有为政府相结合、统筹发展和安全。最易错：全会通过的是《建议》，《纲要》由全国人大批准。",plain:"《建议》是党中央先画出的方向图，政府据此编制《纲要》，再经人大批准执行。分清“建议—纲要”这一步，很多题不会丢分。",exam:"备考分析：网友回忆版显示，2026年福建行测政治理论第1—3题直接考四中全会精神（回忆版，非官方公布）。",src:"新华社，2025-10-23",url:"https://tyjrswj.beijing.gov.cn/ztzl/esjszqh/esjszqh/202511/t20251124_4295148.html"},
+{scope:"qg",tags:"全国 · 行测/申论",title:"“十五五”规划纲要：定位和六项原则",event:"2026年3月12日，十四届全国人大四次会议表决通过关于国民经济和社会发展第十五个五年规划纲要的决议；3月13日全文播发，规划期2026—2030年。",key:"“十五五”时期在基本实现社会主义现代化进程中具有承前启后的重要地位，是夯实基础、全面发力的关键时期；六项原则同上条。",plain:"这是2026—2030年的总蓝图，后面很多政策都要回到这张图里理解，先记定位和原则，后续分专题补。",exam:"备考分析：纲要定位、原则、目标属于政治理论积累，申论也可作背景框架。",src:"新华社，2026-03-13",url:"https://edu.sh.gov.cn/mbjy_xwzx/20260320/77e0f6083e4348a2a1edf6dbf463bf53.html"},
+{scope:"qg",tags:"全国 · 行测/申论",title:"中央经济工作会议部署2026年工作（理解2027定调的参照）",event:"2025年12月10日至11日，中央经济工作会议在北京举行，部署2026年经济工作。截至2026年12月9日，部署2027年的中央经济工作会议尚未见官方通稿。",key:"五个“必须”：充分挖掘经济潜能；政策支持和改革创新并举；既“放得活”又“管得好”；投资于物和投资于人紧密结合；以苦练内功来应对外部挑战。政策取向：稳中求进、提质增效，更加积极的财政政策和适度宽松的货币政策。",plain:"今年12月7日政治局会议的很多词是去年的延续和微调。对照记，记的是一条政策线，不是孤立句子。",exam:"备考分析：适合对照法考辨析，如把“投资于物和投资于人紧密结合”偷换成对立关系。",src:"新华社，2025-12-11",url:"https://www.mofcom.gov.cn/syxwfb/art/2025/art_de35cba3eb5d4c369b089135e92ba890.html"},
+{scope:"fj",tags:"福建 · 行测/申论",title:"福建批准“十五五”纲要：新福建主线与两岸融合使命",event:"福建省十四届人大四次会议于2026年1月31日通过决议，批准省政府工作报告和《福建省国民经济和社会发展第十五个五年规划纲要》。",key:"主线：在中国式现代化建设中奋勇争先，谱写机制活、产业优、百姓富、生态美的新福建建设新篇章；使命：高质量推进两岸融合发展示范区建设；2025年福建地区生产总值60199.45亿元、增长5%，“十五五”年均增长目标5%左右。",plain:"福建规划多了两个专属坐标：对台融合示范区，和“机制活、产业优、百姓富、生态美”十二个字。以后看福建政策新闻，先往这两条线上靠。",exam:"备考分析：行测可能考福建专属表述正误；申论可能把区域协调、城乡融合、两岸融合做成材料提对策。",src:"福建省人民政府门户网站，2026-02-01",url:"http://www.fujian.gov.cn/xwdt/fjyw/202602/t20260201_7087552.htm"},
+{scope:"fj",tags:"福建 · 行测/申论",title:"“十五五”数字福建规划",event:"福建省人民政府印发《“十五五”数字福建规划》（闽政〔2026〕7号），规划期2026—2030年，提出加快打造数字福建升级版。",key:"以数智全面赋能为主线，以数字中国建设综合试点为重要抓手；全省数字经济规模达3.4万亿元；到2030年建成数字中国建设标杆，数字经济核心产业增加值年均增长8%以上。",plain:"“数字福建”是习近平总书记在福建工作期间提出的重要理念。申论写数字政府、数据要素时，这个案例有出处、有规划、有数字。",exam:"备考分析：行测可能考文件主体、文号、规划期；申论可作数字治理案例积累。",src:"福建省人民政府门户网站，2026-07-03",url:"https://xxzx.fujian.gov.cn/jjxx/zcfg/202607/t20260703_7171177.htm"},
+{scope:"fj",tags:"福建 · 行测/申论",title:"福建“369”新兴产业和未来产业体系",event:"2026年7月30日，福建省人民政府印发《福建省“十五五”新兴产业和未来产业发展规划》（闽政〔2026〕12号），规划期2026—2030年。",key:"三大新兴支柱：新能源、新材料、集成电路和光电；六大新兴引擎：人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济；九大未来产业：新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应用、第六代移动通信、具身智能、量子科技。到2030年力争工业战略性新兴产业产值占规上工业产值比重达35%左右。",plain:"福建把产业升级排了梯队：做强三大支柱，培育六个增长引擎，提前布局九个未来赛道。",exam:"备考分析：可能考“369”对应关系，或在申论中作为科技创新与产业创新深度融合、新质生产力的福建例证。",src:"福建省人民政府文件，2026-07-30",url:"http://fgw.fujian.gov.cn/ztzl/fjszftzxmpszx/ywxx/202608/P020260827323304998806.pdf"}
+]}];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(f){
+var h="";
+ISSUES.forEach(function(iss){
+var items=iss.items.filter(function(it){return f==="all"||it.scope===f});
+if(!items.length)return;
+h+='<div class="date">'+iss.date+" · "+esc(iss.title)+"</div>";
+items.forEach(function(it){
+h+='<article class="card"><span class="tag">'+esc(it.tags)+"</span><h2>"+esc(it.title)+"</h2>"
++'<p><b class="lab"></b>'+esc(it.event)+"</p>"
++'<p><b class="lab"></b>'+esc(it.key)+"</p>"
++'<p><b class="lab"></b>'+esc(it.plain)+"</p>"
++'<p><b class="lab"></b>'+esc(it.exam)+"</p>"
++'<p class="src"><b class="lab"></b>'+esc(it.src)+' <a href="'+it.url+'" target="_blank" rel="noopener">打开原文</a></p></article>';
+});
+});
+document.getElementById("main").innerHTML=h||"<p>暂无内容</p>";
+["all","fj","qg"].forEach(function(k){document.getElementById("b-"+k).className=(k===f?"on":"")});
+}
+function filt(f){render(f)}
+render("all");
+</script>
+</body>
+</html>
