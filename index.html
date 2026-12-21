@@ -12,7 +12,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Micros
 header{padding:28px 20px 8px;max-width:760px;margin:auto}
 h1{font-size:26px;margin:0 0 6px}
 .sub{opacity:.75;font-size:15px}
-nav{max-width:760px;margin:14px auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+nav{max-width:760px;margin:14px auto;padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:10;background:#f7f5f0}
+@media(prefers-color-scheme:dark){nav{background:#161616}}
+select{font-size:17px;padding:9px 12px;border-radius:999px;border:1px solid #bbb;background:transparent;color:inherit;max-width:100%}
+button:disabled{opacity:.35;cursor:default}
 button{font-size:16px;padding:8px 18px;border-radius:999px;border:1px solid #bbb;background:transparent;color:inherit;cursor:pointer}
 button.on{background:#b03a2e;color:#fff;border-color:#b03a2e}
 main{max-width:760px;margin:auto;padding:0 16px 40px}
@@ -33,6 +36,9 @@ footer{max-width:760px;margin:auto;padding:0 20px 36px;font-size:14px;opacity:.7
 <div class="sub">每天07:30精选3—5条，18:30复习。约5—8分钟读完。“可能怎样考”为备考分析，不保证考查。2027年福建省考公告尚未发布，时间以福建考录网为准。</div>
 </header>
 <nav>
+<select id="dateSel" aria-label="选择日期" onchange="pickDate(this.value)"></select>
+<button id="prevDay" onclick="stepDay(1)">上一期</button>
+<button id="nextDay" onclick="stepDay(-1)">下一期</button>
 <button id="b-all" class="on" onclick="filt('all')">全部</button>
 <button id="b-fj" onclick="filt('fj')">只看福建</button>
 <button id="b-qg" onclick="filt('qg')">只看全国</button>
@@ -63,27 +69,50 @@ var ISSUES=[
 {scope:"fj",tags:"福建 · 行测/申论",title:"“十五五”数字福建规划",event:"福建省人民政府印发《“十五五”数字福建规划》（闽政〔2026〕7号），规划期2026—2030年，提出加快打造数字福建升级版。",key:"以数智全面赋能为主线，以数字中国建设综合试点为重要抓手；全省数字经济规模达3.4万亿元；到2030年建成数字中国建设标杆，数字经济核心产业增加值年均增长8%以上。",plain:"“数字福建”是习近平总书记在福建工作期间提出的重要理念。申论写数字政府、数据要素时，这个案例有出处、有规划、有数字。",exam:"备考分析：行测可能考文件主体、文号、规划期；申论可作数字治理案例积累。",src:"福建省人民政府门户网站，2026-07-03",url:"https://xxzx.fujian.gov.cn/jjxx/zcfg/202607/t20260703_7171177.htm"},
 {scope:"fj",tags:"福建 · 行测/申论",title:"福建“369”新兴产业和未来产业体系",event:"2026年7月30日，福建省人民政府印发《福建省“十五五”新兴产业和未来产业发展规划》（闽政〔2026〕12号），规划期2026—2030年。",key:"三大新兴支柱：新能源、新材料、集成电路和光电；六大新兴引擎：人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济；九大未来产业：新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应用、第六代移动通信、具身智能、量子科技。到2030年力争工业战略性新兴产业产值占规上工业产值比重达35%左右。",plain:"福建把产业升级排了梯队：做强三大支柱，培育六个增长引擎，提前布局九个未来赛道。",exam:"备考分析：可能考“369”对应关系，或在申论中作为科技创新与产业创新深度融合、新质生产力的福建例证。",src:"福建省人民政府文件，2026-07-30",url:"http://fgw.fujian.gov.cn/ztzl/fjszftzxmpszx/ywxx/202608/P020260827323304998806.pdf"}
 ]}];
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function render(f){
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var curFilter="all";
+var curDate=ISSUES.length?ISSUES[0].date:"all";
+function buildDateOptions(){
+var sel=document.getElementById("dateSel");
+var h="";
+ISSUES.forEach(function(iss){h+='<option value="'+iss.date+'">'+iss.date+" · "+esc(iss.title)+"</option>"});
+h+='<option value="all">全部日期</option>';
+sel.innerHTML=h;
+sel.value=curDate;
+}
+function render(){
 var h="";
 ISSUES.forEach(function(iss){
-var items=iss.items.filter(function(it){return f==="all"||it.scope===f});
+if(curDate!=="all"&&iss.date!==curDate)return;
+var items=iss.items.filter(function(it){return curFilter==="all"||it.scope===curFilter});
 if(!items.length)return;
 h+='<div class="date">'+iss.date+" · "+esc(iss.title)+"</div>";
 items.forEach(function(it){
 h+='<article class="card"><span class="tag">'+esc(it.tags)+"</span><h2>"+esc(it.title)+"</h2>"
-+'<p><b class="lab"></b>'+esc(it.event)+"</p>"
-+'<p><b class="lab"></b>'+esc(it.key)+"</p>"
-+'<p><b class="lab"></b>'+esc(it.plain)+"</p>"
-+'<p><b class="lab"></b>'+esc(it.exam)+"</p>"
-+'<p class="src"><b class="lab"></b>'+esc(it.src)+' <a href="'+it.url+'" target="_blank" rel="noopener">打开原文</a></p></article>';
++'<p>'+esc(it.event)+"</p>"
++'<p>'+esc(it.key)+"</p>"
++'<p>'+esc(it.plain)+"</p>"
++'<p>'+esc(it.exam)+"</p>"
++'<p class="src">'+esc(it.src)+' <a href="'+it.url+'" target="_blank" rel="noopener">打开原文</a></p></article>';
 });
 });
-document.getElementById("main").innerHTML=h||"<p>暂无内容</p>";
-["all","fj","qg"].forEach(function(k){document.getElementById("b-"+k).className=(k===f?"on":"")});
+document.getElementById("main").innerHTML=h||"<p>这一天暂无符合筛选的内容</p>";
+["all","fj","qg"].forEach(function(k){document.getElementById("b-"+k).className=(k===curFilter?"on":"")});
+var idx=ISSUES.findIndex(function(i){return i.date===curDate});
+document.getElementById("prevDay").disabled=(idx<0||idx>=ISSUES.length-1);
+document.getElementById("nextDay").disabled=(idx<=0);
+document.getElementById("dateSel").value=curDate;
 }
-function filt(f){render(f)}
-render("all");
+function filt(f){curFilter=f;render()}
+function pickDate(d){curDate=d;render();window.scrollTo(0,0)}
+function stepDay(delta){
+var idx=ISSUES.findIndex(function(i){return i.date===curDate});
+if(idx<0)idx=0;
+idx=Math.max(0,Math.min(ISSUES.length-1,idx+delta));
+curDate=ISSUES[idx].date;render();window.scrollTo(0,0);
+}
+buildDateOptions();
+render();
 </script>
 </body>
 </html>
