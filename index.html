@@ -28,6 +28,13 @@ p{margin:8px 0}
 .src{font-size:14px;opacity:.85}
 a{color:#1a5fb4;text-decoration:none;word-break:break-all}
 footer{max-width:760px;margin:auto;padding:0 20px 36px;font-size:14px;opacity:.7}
+.audio-card{background:#fff;border:1px solid #e5e0d5;border-radius:14px;padding:16px 20px;margin:14px 0}
+@media(prefers-color-scheme:dark){.audio-card{background:#222;border-color:#333}}
+.audio-card h2{font-size:19px;margin:0 0 4px}
+.audio-card .total{opacity:.75;font-size:14px;margin-bottom:10px}
+.track{margin:12px 0}
+.track div{font-size:15px;margin-bottom:4px}
+audio{width:100%;height:40px}
 </style>
 </head>
 <body>
@@ -77,6 +84,16 @@ var ISSUES=[
 {scope:"fj",tags:"福建 · 行测/申论",title:"“十五五”数字福建规划",event:"福建省人民政府印发《“十五五”数字福建规划》（闽政〔2026〕7号），规划期2026—2030年，提出加快打造数字福建升级版。",key:"以数智全面赋能为主线，以数字中国建设综合试点为重要抓手；全省数字经济规模达3.4万亿元；到2030年建成数字中国建设标杆，数字经济核心产业增加值年均增长8%以上。",plain:"“数字福建”是习近平总书记在福建工作期间提出的重要理念。申论写数字政府、数据要素时，这个案例有出处、有规划、有数字。",exam:"备考分析：行测可能考文件主体、文号、规划期；申论可作数字治理案例积累。",src:"福建省人民政府门户网站，2026-07-03",url:"https://xxzx.fujian.gov.cn/jjxx/zcfg/202607/t20260703_7171177.htm"},
 {scope:"fj",tags:"福建 · 行测/申论",title:"福建“369”新兴产业和未来产业体系",event:"2026年7月30日，福建省人民政府印发《福建省“十五五”新兴产业和未来产业发展规划》（闽政〔2026〕12号），规划期2026—2030年。",key:"三大新兴支柱：新能源、新材料、集成电路和光电；六大新兴引擎：人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济；九大未来产业：新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应用、第六代移动通信、具身智能、量子科技。到2030年力争工业战略性新兴产业产值占规上工业产值比重达35%左右。",plain:"福建把产业升级排了梯队：做强三大支柱，培育六个增长引擎，提前布局九个未来赛道。",exam:"备考分析：可能考“369”对应关系，或在申论中作为科技创新与产业创新深度融合、新质生产力的福建例证。",src:"福建省人民政府文件，2026-07-30",url:"http://fgw.fujian.gov.cn/ztzl/fjszftzxmpszx/ywxx/202608/P020260827323304998806.pdf"}
 ]}];
+var AUDIO={
+"2026-12-29":{total:"一整条16分33秒，点一次连听",tracks:[["第二十一期通勤版","audio/2026-12-29-21-commute-full.mp3"]]},
+"2026-12-28":{total:"一整条16分44秒，点一次连听",tracks:[["第二十期通勤版","audio/2026-12-28-20-commute-full.mp3"]]}
+};
+function audioHtml(date){
+var a=AUDIO[date];if(!a)return "";
+var h='<section class="audio-card"><h2>🎧 通勤语音版</h2><div class="total">'+esc(a.total)+'，耳机连听</div>';
+a.tracks.forEach(function(t){h+='<div class="track"><div>'+esc(t[0])+'</div><audio controls preload="none" src="'+t[1]+'"></audio></div>'});
+return h+"</section>";
+}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var curFilter="all";
 var curDate=ISSUES.length?ISSUES[0].date:"all";
@@ -94,7 +111,7 @@ ISSUES.forEach(function(iss){
 if(curDate!=="all"&&iss.date!==curDate)return;
 var items=iss.items.filter(function(it){return curFilter==="all"||it.scope===curFilter});
 if(!items.length)return;
-h+='<div class="date">'+iss.date+" · "+esc(iss.title)+"</div>";
+h+='<div class="date">'+iss.date+" · "+esc(iss.title)+"</div>"+audioHtml(iss.date);
 items.forEach(function(it){
 h+='<article class="card"><span class="tag">'+esc(it.tags)+"</span><h2>"+esc(it.title)+"</h2>"
 +'<p>'+esc(it.event)+"</p>"
